@@ -1,0 +1,38 @@
+<%= form_with(model: @task, local: true) do |form| %>
+  <% if @task.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% @task.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, "Título", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, "Descripción", class: "form-label" %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :due_date, "Fecha Límite", class: "form-label" %>
+    <%= form.datetime_field :due_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :status, "Estado", class: "form-label" %>
+    <%= form.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :priority, "Prioridad", class: "form-label" %>
+    <%= form.select :priority, Task.priorities.keys.map { |p| [p.humanize, p] }, {}, class: "form-select" %>
+  </div>
+
+  <%= form.submit class: "btn btn-primary" %>
+<% end %>
